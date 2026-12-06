@@ -20,7 +20,7 @@ jobs:
           - cc: Clang
             arch: x86
     name: Linux / ${{ matrix.cc }} ${{ matrix.arch }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     if: github.repository == 'mupen64plus/mupen64plus-rsp-hle'
     steps:
       - uses: actions/checkout@v7
@@ -45,14 +45,6 @@ jobs:
         include:
           - cc: GCC
             arch: x64
-            cross: x86_64
-            env: MINGW64
-          - cc: GCC
-            arch: x86
-            cross: i686
-            env: MINGW32
-          - cc: GCC
-            arch: x64
             cross: ucrt-x86_64
             env: UCRT64
           - cc: Clang
@@ -73,10 +65,10 @@ jobs:
           update: true
           install: >-
             git
-            libtool
             make
             mingw-w64-${{ matrix.cross }}-toolchain
             mingw-w64-${{ matrix.cross }}-ntldd
+            mingw-w64-${{ matrix.cross }}-pkgconf
       - name: Build and related stuff, backup binaries
         run: |
           git clone --depth 1 https://github.com/mupen64plus/mupen64plus-core.git ../mupen64plus-core
